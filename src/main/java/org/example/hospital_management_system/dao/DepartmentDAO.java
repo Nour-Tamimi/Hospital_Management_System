@@ -82,19 +82,26 @@ public class DepartmentDAO {
             throws SQLException {
 
         String sql = """
-                INSERT INTO Department
-                (DepartmentName, Location, Phone)
-                VALUES (?, ?, ?)
-                """;
+            INSERT INTO Department
+            (DepartmentName, Location, Phone)
+            VALUES (?, ?, ?)
+            """;
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(
+                     sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
             stmt.setString(1, department.getDepartmentName());
             stmt.setString(2, department.getLocation());
             stmt.setString(3, department.getPhone());
 
             stmt.executeUpdate();
+
+            try (ResultSet keys = stmt.getGeneratedKeys()) {
+                if (keys.next()) {
+                    department.setDepartmentId(keys.getInt(1));
+                }
+            }
         }
     }
 

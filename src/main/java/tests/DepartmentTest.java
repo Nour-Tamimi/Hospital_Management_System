@@ -1,4 +1,4 @@
-package org.example.hospital_management_system;
+package tests;
 
 
 import org.example.hospital_management_system.dao.DepartmentDAO;
@@ -14,6 +14,7 @@ public class DepartmentTest {
 
             // Display all departments
             System.out.println("ALL DEPARTMENTS:");
+            System.out.println(dao.searchDepartments("Cardiology"));
 
             for (Department d : dao.getAllDepartments()) {
 
