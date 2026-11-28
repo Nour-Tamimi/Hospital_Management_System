@@ -10,5 +10,8 @@ module org.example.hospital_management_system {
     requires jbcrypt;
 
     opens org.example.hospital_management_system to javafx.fxml;
+    opens org.example.hospital_management_system.controller to javafx.fxml;
+    opens org.example.hospital_management_system.model to javafx.base;
+
     exports org.example.hospital_management_system;
 }
