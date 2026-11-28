@@ -8,6 +8,7 @@ module org.example.hospital_management_system {
     requires org.kordamp.bootstrapfx.core;
     requires java.management;
     requires jbcrypt;
+    requires java.desktop;
 
     opens org.example.hospital_management_system to javafx.fxml;
     exports org.example.hospital_management_system;

@@ -36,5 +36,10 @@ build/
 
 ### Mac OS ###
 .DS_Store
+# Local database credentials
+db.properties
+**/db.properties
 
+# Build output
+target/
 db.properties

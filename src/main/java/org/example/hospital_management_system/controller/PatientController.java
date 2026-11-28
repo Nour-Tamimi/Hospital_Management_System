@@ -32,6 +32,11 @@ public class PatientController {
     @FXML private TableColumn<Patient, String> phoneColumn;
     @FXML private TableColumn<Patient, String> emailColumn;
     @FXML private TableColumn<Patient, String> bloodTypeColumn;
+    private Runnable openAppointmentsAction;
+
+    public void setOpenAppointmentsAction(Runnable action) {
+        this.openAppointmentsAction = action;
+    }
 
     private final PatientService patientService = new PatientService();
 
@@ -155,12 +160,13 @@ public class PatientController {
     }
     @FXML
     private void handleOpenAppointments() {
-        try {
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/fxml/appointments.fxml"));
-            patientTable.getScene().setRoot(root);
-        } catch (IOException e) {
-            showError("Could not open appointments", e.getMessage());
+        if (openAppointmentsAction != null) {
+            openAppointmentsAction.run();
+        } else {
+            showError(
+                    "Navigation Error",
+                    "Appointments navigation is not available."
+            );
         }
     }
 }

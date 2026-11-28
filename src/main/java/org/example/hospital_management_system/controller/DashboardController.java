@@ -64,20 +64,35 @@ public class DashboardController {
         loadPage("/fxml/patients.fxml");
     }
 
+
     private void loadPage(String path) {
         try {
-            Parent page = FXMLLoader.load(
+            FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(path)
             );
 
+            Parent page = loader.load();
+
+            // Connect Patients navigation to the Dashboard
+            if (path.equals("/fxml/patients.fxml")) {
+                PatientController patientController =
+                        loader.getController();
+
+                patientController.setOpenAppointmentsAction(
+                        this::openAppointments
+                );
+            }
+
             contentArea.getChildren().setAll(page);
 
-        } catch (IOException | RuntimeException e) {
+        } catch (Exception e) {
             e.printStackTrace();
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Screen Error");
-            alert.setContentText("Could not open the selected page.");
+            alert.setHeaderText("Navigation Error");
+            alert.setContentText(
+                    "Could not open the selected page."
+            );
             alert.showAndWait();
         }
     }
@@ -123,9 +138,7 @@ public class DashboardController {
             return;
         }
 
-        contentArea.getChildren().setAll(
-                new Label("Manage Users - Coming Soon")
-        );
+        loadPage("/fxml/users.fxml");
     }
     @FXML
     private void handleLogout() {
@@ -142,5 +155,13 @@ public class DashboardController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void openAppointments() {
+        if (!Session.isLoggedIn()) {
+            return;
+        }
+
+        showAppointments();
     }
 }

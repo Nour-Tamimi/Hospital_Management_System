@@ -217,16 +217,7 @@ public class AppointmentController {
         clearForm();
     }
 
-    @FXML
-    private void handleBackToPatients() {
-        try {
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/fxml/patients.fxml"));
-            appointmentTable.getScene().setRoot(root);
-        } catch (IOException e) {
-            showError("Could not open patients", e.getMessage());
-        }
-    }
+
 
     private void showSelectedAppointment(Appointment appointment) {
         selectedAppointment = appointment;

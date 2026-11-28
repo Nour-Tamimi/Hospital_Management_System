@@ -13,7 +13,6 @@
                 <Label text="Appointments"
                        style="-fx-font-size: 24px;"
                        HBox.hgrow="ALWAYS"/>
-                <Button text="Patients" onAction="#handleBackToPatients"/>
             </HBox>
 
             <HBox spacing="8">
