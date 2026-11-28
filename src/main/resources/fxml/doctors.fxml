@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane styleClass="page-root"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.hospital_management_system.controller.DoctorController"
+            prefWidth="1100" prefHeight="750">
+
+    <top>
+        <VBox spacing="12" styleClass="page-header">
+            <Label text="Doctor Management"
+                   styleClass="page-title"/>
+
+            <HBox spacing="10">
+                <TextField fx:id="searchField"
+                           promptText="Search by ID, name, or specialization"
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Search" onAction="#handleSearch"/>
+                <Button text="Show All" styleClass="secondary-button" onAction="#loadDoctors"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="doctorTable">
+            <columns>
+                <TableColumn fx:id="idColumn"
+                             text="Doctor ID" prefWidth="85"/>
+                <TableColumn fx:id="firstNameColumn"
+                             text="First Name" prefWidth="110"/>
+                <TableColumn fx:id="lastNameColumn"
+                             text="Last Name" prefWidth="110"/>
+                <TableColumn fx:id="specializationColumn"
+                             text="Specialization" prefWidth="150"/>
+                <TableColumn fx:id="phoneColumn"
+                             text="Phone" prefWidth="120"/>
+                <TableColumn fx:id="emailColumn"
+                             text="Email" prefWidth="180"/>
+                <TableColumn fx:id="departmentColumn"
+                             text="Department" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="12" styleClass="form-panel">
+            <Label text="Doctor Information"
+                   styleClass="section-title"/>
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="First name *"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+                <TextField fx:id="firstNameField"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Last name *"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+                <TextField fx:id="lastNameField"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Specialization *"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+                <TextField fx:id="specializationField"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Phone"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+                <TextField fx:id="phoneField"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Email"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+                <TextField fx:id="emailField"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Department *"
+                       GridPane.rowIndex="5"
+                       GridPane.columnIndex="0"/>
+                <ComboBox fx:id="departmentComboBox"
+                          promptText="Choose department"
+                          GridPane.rowIndex="5"
+                          GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="saveButton"
+                        text="Add / Save Changes"
+                        styleClass="success-button"
+                        onAction="#handleSave"/>
+                <Button fx:id="deleteButton"
+                        text="Delete Selected"
+                        styleClass="danger-button"
+                        onAction="#handleDelete"/>
+                <Button text="Clear Form"
+                        styleClass="secondary-button"
+                        onAction="#handleClear"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

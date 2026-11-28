@@ -7,8 +7,10 @@
            fx:controller="org.example.hospital_management_system.controller.LoginController"
            prefWidth="1000" prefHeight="700">
 
-    <VBox styleClass="login-card" spacing="14" maxWidth="340">
-        <Label styleClass="login-title" text="Hospital Management System"/>
+    <VBox styleClass="login-card" spacing="14" maxWidth="360" maxHeight="-Infinity">
+        <Label styleClass="login-logo" text="+"/>
+        <Label styleClass="login-title" text="ITTT"/>
+        <Label styleClass="login-subtitle" text="Hospital Management System"/>
         <TextField fx:id="usernameField" promptText="Username"/>
         <PasswordField fx:id="passwordField"
                        promptText="Password"

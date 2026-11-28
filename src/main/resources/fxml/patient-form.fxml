@@ -5,12 +5,13 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.hospital_management_system.controller.PatientFormController"
+      styleClass="form-root"
       spacing="14"
       prefWidth="520"
       style="-fx-padding: 24;">
 
     <Label text="Patient Information"
-           style="-fx-font-size: 22px;" />
+           styleClass="form-title" />
 
     <GridPane hgap="12" vgap="12">
         <Label text="First name *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
@@ -41,7 +42,7 @@
     </GridPane>
 
     <HBox spacing="10">
-        <Button text="Save" onAction="#handleSave"/>
-        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Save" styleClass="success-button" onAction="#handleSave"/>
+        <Button text="Cancel" styleClass="secondary-button" onAction="#handleCancel"/>
     </HBox>
 </VBox>

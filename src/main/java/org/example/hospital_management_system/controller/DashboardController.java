@@ -104,32 +104,31 @@ public class DashboardController {
 
     @FXML
     private void showDashboard() {
-        contentArea.getChildren().setAll(
-                new Label("Welcome to the Hospital Management System")
-        );
+        Label welcome = new Label("Welcome to ITTT Hospital Management System");
+        welcome.getStyleClass().add("welcome-title");
+        contentArea.getChildren().setAll(welcome);
     }
 
     @FXML
     private void showDoctors() {
-        contentArea.getChildren().setAll(new Label("Doctors - Coming Soon"));
+        loadPage("/fxml/doctors.fxml");
     }
 
     @FXML
     private void showDepartments() {
-        contentArea.getChildren().setAll(new Label("Departments - Coming Soon"));
+        loadPage("/fxml/departments.fxml");
     }
 
     @FXML
     private void showMedicalRecords() {
+
         Role role = Session.getCurrentRole();
 
         if (role != Role.ADMINISTRATOR && role != Role.DOCTOR) {
             return;
         }
 
-        contentArea.getChildren().setAll(
-                new Label("Medical Records - Coming Soon")
-        );
+        loadPage("/fxml/medical-records.fxml");
     }
 
     @FXML

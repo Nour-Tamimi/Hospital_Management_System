@@ -9,22 +9,28 @@
             prefHeight="700">
 
     <top>
-        <HBox styleClass="header-bar" spacing="20"
-              alignment="CENTER_LEFT"
-              style="-fx-padding: 20; -fx-background-color: #ffffff;">
+        <HBox styleClass="header-bar" spacing="14" alignment="CENTER_LEFT">
 
-            <Label text="Hospital Management System"
-                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Label text="+" styleClass="brand-logo"/>
+
+            <VBox spacing="0" alignment="CENTER_LEFT">
+                <Label text="ITTT" styleClass="brand-title"/>
+                <Label text="Hospital Management System" styleClass="brand-subtitle"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
 
             <Label fx:id="welcomeLabel"
-                   text="Welcome!"/>
+                   text="Welcome!"
+                   styleClass="welcome-label"/>
         </HBox>
     </top>
 
     <left>
-        <VBox styleClass="sidebar" spacing="12"
-              prefWidth="220"
-              style="-fx-padding: 20; -fx-background-color: #172b4d;">
+        <VBox styleClass="sidebar" spacing="8"
+              prefWidth="220">
+
+            <Label text="MENU" styleClass="sidebar-caption"/>
 
             <Button fx:id="dashboardButton"
                     text="Dashboard"
@@ -58,8 +64,11 @@
                     onAction="#showUsers"
                     maxWidth="Infinity"/>
 
+            <Region VBox.vgrow="ALWAYS"/>
+
             <Button fx:id="logoutButton"
                     text="Logout"
+                    styleClass="logout-button"
                     onAction="#handleLogout"
                     maxWidth="Infinity"/>
 
@@ -69,7 +78,7 @@
     <center>
         <StackPane fx:id="contentArea">
 
-            <Label text="Welcome to the Hospital Management System"/>
+            <Label text="Welcome to ITTT" styleClass="welcome-title"/>
 
         </StackPane>
     </center>
