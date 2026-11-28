@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane styleClass="login-root" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="org.example.hospital_management_system.controller.LoginController"
+           prefWidth="1000" prefHeight="700">
+
+    <VBox styleClass="login-card" spacing="14" maxWidth="340">
+        <Label styleClass="login-title" text="Hospital Management System"/>
+        <TextField fx:id="usernameField" promptText="Username"/>
+        <PasswordField fx:id="passwordField"
+                       promptText="Password"
+                       onAction="#handleLogin"/>
+        <Button text="Log In"
+                onAction="#handleLogin"
+                defaultButton="true"
+                maxWidth="Infinity"/>
+    </VBox>
+</StackPane>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.hospital_management_system.controller.UserController"
+      spacing="15"
+      style="-fx-padding: 25; -fx-background-color: #f2f5fa;">
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label text="Manage Users"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Button text="+ Add Member"
+                onAction="#handleAddMember"/>
+    </HBox>
+
+    <TableView fx:id="usersTable"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="usernameColumn"
+                         text="Username"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="fullNameColumn"
+                         text="Full Name"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="roleColumn"
+                         text="Role"
+                         prefWidth="130"/>
+
+            <TableColumn fx:id="statusColumn"
+                         text="Status"
+                         prefWidth="100"/>
+        </columns>
+    </TableView>
+    <Button text="Activate / Deactivate"
+            onAction="#handleToggleActive"/>
+    <Button text="Reset Password"
+            onAction="#handleResetPassword"/>
+
+</VBox>

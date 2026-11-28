@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.hospital_management_system.controller.AddMemberController"
+      spacing="12"
+      maxWidth="450"
+      style="-fx-padding: 25;">
+
+    <Label text="Add New Member"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <Label text="Full Name"/>
+    <TextField fx:id="fullNameField"
+               promptText="Enter full name"/>
+
+    <Label text="Username"/>
+    <TextField fx:id="usernameField"
+               promptText="Enter username"/>
+
+    <Label text="Password"/>
+    <PasswordField fx:id="passwordField"
+                   promptText="Enter password"/>
+
+    <Label text="Role"/>
+    <ComboBox fx:id="roleComboBox"
+              maxWidth="Infinity"/>
+
+    <VBox fx:id="doctorIdBox" spacing="6"
+          visible="false" managed="false">
+        <Label text="Doctor ID"/>
+        <TextField fx:id="doctorIdField"
+                   promptText="Enter existing Doctor ID"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel"
+                onAction="#handleCancel"/>
+
+        <Button text="Create Account"
+                onAction="#handleCreate"/>
+    </HBox>
+
+</VBox>

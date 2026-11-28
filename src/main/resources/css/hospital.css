@@ -1,0 +1,245 @@
+/* Hospital Management System — shared JavaFX CSS
+   Place in src/main/resources/css/hospital.css
+   JavaFX CSS (not browser CSS). */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F3F7FC;
+    -fx-text-fill: #24364B;
+    -fx-accent: #2877C7;
+    -fx-focus-color: #7AB5EE;
+    -fx-faint-focus-color: rgba(40, 119, 199, 0.12);
+}
+
+.label {
+    -fx-text-fill: #283C54;
+    -fx-font-size: 13px;
+}
+
+/* Headers and layout */
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #183956;
+}
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #71839A;
+}
+.header-bar {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 18 25;
+    -fx-spacing: 18;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E4EBF3 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.header-bar .label {
+    -fx-text-fill: #183956;
+}
+.welcome-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #627993;
+}
+.dashboard-root, .page-root {
+    -fx-background-color: #F3F7FC;
+}
+.content-area {
+    -fx-background-color: #F3F7FC;
+    -fx-padding: 22;
+}
+.section-panel, .card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E3EBF3;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 18;
+}
+
+/* Sidebar: add styleClass="sidebar" to its VBox */
+.sidebar {
+    -fx-background-color: #203B59;
+    -fx-padding: 22 13;
+    -fx-spacing: 10;
+}
+.sidebar .label {
+    -fx-text-fill: #DDE9F6;
+}
+.sidebar .button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-max-width: Infinity;
+    -fx-padding: 11 15;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: #E4EDF7;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+.sidebar .button:hover {
+    -fx-background-color: #315779;
+    -fx-text-fill: #FFFFFF;
+}
+.sidebar .button:pressed, .sidebar .button:focused {
+    -fx-background-color: #3977B5;
+    -fx-text-fill: #FFFFFF;
+}
+.sidebar .button:disabled {
+    -fx-opacity: 0.45;
+}
+.sidebar .logout-button {
+    -fx-background-color: #2A4968;
+    -fx-text-fill: #FFE1E1;
+}
+.sidebar .logout-button:hover {
+    -fx-background-color: #A64454;
+    -fx-text-fill: white;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #2877C7;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-padding: 10 17;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #1765AF; }
+.button:pressed { -fx-background-color: #0E528F; }
+.button:disabled { -fx-opacity: 0.55; }
+.button.secondary-button {
+    -fx-background-color: #E8F0F9;
+    -fx-text-fill: #285780;
+}
+.button.secondary-button:hover { -fx-background-color: #D6E6F5; }
+.button.danger-button { -fx-background-color: #D65B65; }
+.button.danger-button:hover { -fx-background-color: #B9404D; }
+.button.success-button { -fx-background-color: #2C9077; }
+.button.success-button:hover { -fx-background-color: #237460; }
+
+/* Text inputs and pickers */
+.text-field, .password-field, .text-area, .combo-box, .date-picker, .spinner {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D5E0EB;
+    -fx-border-width: 1;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-font-size: 13px;
+    -fx-text-fill: #253C56;
+    -fx-prompt-text-fill: #9AAABD;
+}
+.text-field, .password-field {
+    -fx-padding: 10 12;
+}
+.text-area { -fx-padding: 5; }
+.text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 7;
+}
+.text-field:focused, .password-field:focused, .text-area:focused,
+.combo-box:focused, .date-picker:focused, .spinner:focused {
+    -fx-border-color: #4A94D6;
+    -fx-border-width: 1.5;
+}
+.combo-box, .date-picker { -fx-pref-height: 38; }
+.combo-box .list-cell { -fx-text-fill: #253C56; }
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D5E0EB;
+}
+.combo-box-popup .list-cell:hover { -fx-background-color: #EDF5FE; }
+.check-box, .radio-button { -fx-text-fill: #304962; }
+
+/* TableView */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #DDE6F0;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+.table-view .column-header-background {
+    -fx-background-color: #EAF2FB;
+    -fx-background-radius: 10 10 0 0;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #DAE5F0 transparent;
+    -fx-padding: 11 8;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #23486D;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+.table-view .table-cell {
+    -fx-padding: 10 8;
+    -fx-text-fill: #304960;
+    -fx-border-color: transparent transparent #EDF2F7 transparent;
+}
+.table-row-cell { -fx-background-color: #FFFFFF; }
+.table-row-cell:odd { -fx-background-color: #F9FBFE; }
+.table-row-cell:hover { -fx-background-color: #EFF6FE; }
+.table-row-cell:selected, .table-row-cell:selected:hover {
+    -fx-background-color: #DAECFD;
+}
+.table-row-cell:selected .table-cell { -fx-text-fill: #163D64; }
+.table-view .placeholder .label { -fx-text-fill: #8091A3; }
+
+/* Lists, tabs, scrollbars */
+.list-view, .tree-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E1E9F2;
+    -fx-border-radius: 8;
+}
+.list-cell:filled:hover { -fx-background-color: #EFF6FE; }
+.tab-pane .tab-header-area .tab-header-background { -fx-background-color: #EAF1F9; }
+.tab-pane .tab { -fx-background-color: #E1EBF6; -fx-padding: 8 15; }
+.tab-pane .tab:selected { -fx-background-color: #FFFFFF; }
+.tab-pane .tab .tab-label { -fx-text-fill: #365775; }
+.separator .line { -fx-border-color: #E2EAF2; }
+
+/* Login screen: use styleClass="login-root" on StackPane,
+   styleClass="login-card" on its VBox */
+.login-root { -fx-background-color: #EAF2FA; }
+.login-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16;
+    -fx-border-color: #DCE7F2;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 36;
+    -fx-spacing: 15;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(gaussian, rgba(35, 62, 91, 0.12), 22, 0.15, 0, 6);
+}
+.login-card .button { -fx-pref-height: 40; }
+.login-title {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F496F;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+/* Forms and dialogs */
+.form-root { -fx-padding: 25; -fx-spacing: 12; -fx-background-color: #F3F7FC; }
+.form-root .label { -fx-font-weight: 500; }
+.dialog-pane { -fx-background-color: #F9FBFE; }
+.dialog-pane .header-panel { -fx-background-color: #EAF2FB; }
+.dialog-pane .header-panel .label { -fx-text-fill: #234A70; -fx-font-weight: bold; }
+.dialog-pane .content { -fx-padding: 15; }
+
+/* State labels: optional style classes */
+.status-active { -fx-text-fill: #218A67; -fx-font-weight: bold; }
+.status-inactive { -fx-text-fill: #B85A62; -fx-font-weight: bold; }
+.error-label { -fx-text-fill: #C33B4B; }
+.muted-label { -fx-text-fill: #778AA0; }
