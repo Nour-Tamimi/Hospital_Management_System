@@ -85,7 +85,13 @@ public class UserController {
             dialog.setTitle("Add New Member");
             dialog.initOwner(usersTable.getScene().getWindow());
             dialog.initModality(Modality.WINDOW_MODAL);
-            dialog.setScene(new Scene(root));
+            Scene scene = new Scene(root);
+
+            scene.getStylesheets().add(
+                    getClass().getResource("/css/hospital.css").toExternalForm()
+            );
+
+            dialog.setScene(scene);
             dialog.showAndWait();
 
             loadUsers();

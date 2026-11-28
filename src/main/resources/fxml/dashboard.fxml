@@ -3,13 +3,13 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane styleClass="dashboard-root" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.hospital_management_system.controller.DashboardController"
             prefWidth="1000"
             prefHeight="700">
 
     <top>
-        <HBox spacing="20"
+        <HBox styleClass="header-bar" spacing="20"
               alignment="CENTER_LEFT"
               style="-fx-padding: 20; -fx-background-color: #ffffff;">
 
@@ -22,7 +22,7 @@
     </top>
 
     <left>
-        <VBox spacing="12"
+        <VBox styleClass="sidebar" spacing="12"
               prefWidth="220"
               style="-fx-padding: 20; -fx-background-color: #172b4d;">
 
@@ -67,8 +67,7 @@
     </left>
 
     <center>
-        <StackPane fx:id="contentArea"
-                   style="-fx-background-color: #f2f5fa;">
+        <StackPane fx:id="contentArea">
 
             <Label text="Welcome to the Hospital Management System"/>
 

@@ -77,7 +77,7 @@ public class LoginController {
             Stage stage =
                     (Stage) usernameField.getScene().getWindow();
 
-            stage.setScene(new Scene(root, 1000, 700));
+            stage.getScene().setRoot(root);
             stage.setTitle("Hospital Management System");
 
         } catch (IOException | RuntimeException e) {

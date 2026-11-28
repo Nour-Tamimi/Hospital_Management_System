@@ -15,7 +15,14 @@ public class HospitalApplication extends Application {
                 getClass().getResource("/fxml/login.fxml"));
 
         stage.setTitle("Hospital Management System");
-        stage.setScene(new Scene(loader.load(), 1000, 700));
+        Scene scene = new Scene(loader.load(), 1000, 700);
+
+        scene.getStylesheets().add(
+                getClass().getResource("/css/hospital.css").toExternalForm()
+        );
+
+        stage.setTitle("Hospital Management System");
+        stage.setScene(scene);
         stage.show();
     }
 

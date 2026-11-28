@@ -150,7 +150,7 @@ public class DashboardController {
             Stage stage = (Stage) contentArea.getScene().getWindow();
 
             Session.clear();
-            stage.setScene(new Scene(root, 1000, 700));
+            stage.getScene().setRoot(root);
 
         } catch (IOException e) {
             e.printStackTrace();
