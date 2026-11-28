@@ -1,9 +1,13 @@
 package org.example.hospital_management_system;
 
 import javafx.application.Application;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.Window;
+import org.example.hospital_management_system.util.AnimatedBackground;
 
 import java.io.IOException;
 
@@ -14,15 +18,41 @@ public class HospitalApplication extends Application {
         FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/fxml/login.fxml"));
 
-        stage.setTitle("Hospital Management System");
-        Scene scene = new Scene(loader.load(), 1000, 700);
+        Parent root = loader.load();
 
-        scene.getStylesheets().add(
-                getClass().getResource("/css/hospital.css").toExternalForm()
-        );
+        // ITTT: animated background behind the login screen
+        AnimatedBackground.install(root);
 
-        stage.setTitle("Hospital Management System");
+        Scene scene = new Scene(root, 1280, 800);
+
+        String css = getClass().getResource("/css/hospital.css").toExternalForm();
+        scene.getStylesheets().add(css);
+
+        // Login -> Dashboard -> Logout all swap the scene root, so every new
+        // root gets its own animated background automatically.
+        scene.rootProperty().addListener(
+                (obs, oldRoot, newRoot) -> AnimatedBackground.install(newRoot));
+
+        // Apply hospital.css to every pop-up window as well
+        // (Add/Edit Patient form, alerts, confirmation and reset-password dialogs).
+        Window.getWindows().addListener((ListChangeListener<Window>) change -> {
+            while (change.next()) {
+                if (!change.wasAdded()) {
+                    continue;
+                }
+                for (Window window : change.getAddedSubList()) {
+                    if (window instanceof Stage
+                            && window.getScene() != null
+                            && !window.getScene().getStylesheets().contains(css)) {
+                        window.getScene().getStylesheets().add(css);
+                    }
+                }
+            }
+        });
+
+        stage.setTitle("ITTT - Hospital Management System");
         stage.setScene(scene);
+        stage.setMaximized(true);   // remove this line if you prefer the 1280x800 start size
         stage.show();
     }
 

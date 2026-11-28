@@ -3,21 +3,22 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane styleClass="page-root"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.hospital_management_system.controller.PatientController"
             prefWidth="1000"
             prefHeight="650">
 
     <top>
-        <VBox spacing="12" style="-fx-padding: 20;">
-            <Label text="Patients" style="-fx-font-size: 24px;" />
+        <VBox spacing="12" styleClass="page-header">
+            <Label text="Patients" styleClass="page-title" />
 
             <HBox spacing="10">
                 <TextField fx:id="searchField"
                            promptText="Search by patient ID or name"
                            HBox.hgrow="ALWAYS" />
                 <Button text="Search" onAction="#handleSearch" />
-                <Button text="Show All" onAction="#loadPatients" />
+                <Button text="Show All" styleClass="secondary-button" onAction="#loadPatients" />
             </HBox>
         </VBox>
     </top>
@@ -46,11 +47,11 @@
     </center>
 
     <bottom>
-        <HBox spacing="10" style="-fx-padding: 20;">
-            <Button text="Add Patient" onAction="#handleAddPatient" />
+        <HBox spacing="10" styleClass="action-bar">
+            <Button text="Add Patient" styleClass="success-button" onAction="#handleAddPatient" />
             <Button text="Edit Selected" onAction="#handleEditPatient" />
-            <Button text="Delete Selected" onAction="#handleDeletePatient" />
-            <Button text="Appointments" onAction="#handleOpenAppointments" />
+            <Button text="Delete Selected" styleClass="danger-button" onAction="#handleDeletePatient" />
+            <Button text="Appointments" styleClass="secondary-button" onAction="#handleOpenAppointments" />
         </HBox>
     </bottom>
 

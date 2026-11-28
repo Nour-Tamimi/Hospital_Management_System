@@ -3,15 +3,16 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane styleClass="page-root"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.hospital_management_system.controller.AppointmentController"
             prefWidth="1000" prefHeight="700">
 
     <top>
-        <VBox spacing="10" style="-fx-padding: 16;">
+        <VBox spacing="10" styleClass="page-header">
             <HBox spacing="10">
                 <Label text="Appointments"
-                       style="-fx-font-size: 24px;"
+                       styleClass="page-title"
                        HBox.hgrow="ALWAYS"/>
             </HBox>
 
@@ -25,7 +26,7 @@
                 <ComboBox fx:id="statusFilterComboBox"
                           prefWidth="150"/>
                 <Button text="Search" onAction="#handleSearch"/>
-                <Button text="Show All" onAction="#loadAppointments"/>
+                <Button text="Show All" styleClass="secondary-button" onAction="#loadAppointments"/>
             </HBox>
         </VBox>
     </top>
@@ -50,7 +51,7 @@
     </center>
 
     <bottom>
-        <VBox spacing="10" style="-fx-padding: 16;">
+        <VBox spacing="10" styleClass="form-panel">
             <HBox spacing="8">
                 <TextField fx:id="patientIdField"
                            promptText="Patient ID"/>
@@ -72,13 +73,16 @@
             <HBox spacing="8">
                 <Button fx:id="saveButton"
                         text="Add / Save Changes"
+                        styleClass="success-button"
                         onAction="#handleSave"/>
                 <Button fx:id="deleteButton"
                         text="Delete Selected"
+                        styleClass="danger-button"
                         onAction="#handleDelete"/>
                 <Button text="Update Status"
                         onAction="#handleUpdateStatus"/>
                 <Button text="Clear Form"
+                        styleClass="secondary-button"
                         onAction="#handleClear"/>
             </HBox>
         </VBox>

@@ -5,14 +5,15 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.hospital_management_system.controller.UserController"
-      spacing="15"
-      style="-fx-padding: 25; -fx-background-color: #f2f5fa;">
+      styleClass="users-root"
+      spacing="15">
 
     <HBox alignment="CENTER_LEFT" spacing="20">
         <Label text="Manage Users"
-               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+               styleClass="page-title"/>
 
         <Button text="+ Add Member"
+                styleClass="success-button"
                 onAction="#handleAddMember"/>
     </HBox>
 
@@ -37,9 +38,12 @@
                          prefWidth="100"/>
         </columns>
     </TableView>
-    <Button text="Activate / Deactivate"
-            onAction="#handleToggleActive"/>
-    <Button text="Reset Password"
-            onAction="#handleResetPassword"/>
+    <HBox spacing="10">
+        <Button text="Activate / Deactivate"
+                onAction="#handleToggleActive"/>
+        <Button text="Reset Password"
+                styleClass="secondary-button"
+                onAction="#handleResetPassword"/>
+    </HBox>
 
 </VBox>

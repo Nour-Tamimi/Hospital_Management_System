@@ -4,7 +4,6 @@ package org.example.hospital_management_system.controller;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -78,7 +77,7 @@ public class LoginController {
                     (Stage) usernameField.getScene().getWindow();
 
             stage.getScene().setRoot(root);
-            stage.setTitle("Hospital Management System");
+            stage.setTitle("ITTT - Hospital Management System");
 
         } catch (IOException | RuntimeException e) {
             Session.clear();

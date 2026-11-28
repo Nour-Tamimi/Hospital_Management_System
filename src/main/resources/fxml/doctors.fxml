@@ -3,21 +3,22 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane styleClass="page-root"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.hospital_management_system.controller.DoctorController"
             prefWidth="1100" prefHeight="750">
 
     <top>
-        <VBox spacing="12" style="-fx-padding: 20;">
+        <VBox spacing="12" styleClass="page-header">
             <Label text="Doctor Management"
-                   style="-fx-font-size: 24px;"/>
+                   styleClass="page-title"/>
 
             <HBox spacing="10">
                 <TextField fx:id="searchField"
                            promptText="Search by ID, name, or specialization"
                            HBox.hgrow="ALWAYS"/>
                 <Button text="Search" onAction="#handleSearch"/>
-                <Button text="Show All" onAction="#loadDoctors"/>
+                <Button text="Show All" styleClass="secondary-button" onAction="#loadDoctors"/>
             </HBox>
         </VBox>
     </top>
@@ -44,9 +45,9 @@
     </center>
 
     <bottom>
-        <VBox spacing="12" style="-fx-padding: 20;">
+        <VBox spacing="12" styleClass="form-panel">
             <Label text="Doctor Information"
-                   style="-fx-font-size: 18px;"/>
+                   styleClass="section-title"/>
 
             <GridPane hgap="10" vgap="10">
 
@@ -97,11 +98,14 @@
             <HBox spacing="10">
                 <Button fx:id="saveButton"
                         text="Add / Save Changes"
+                        styleClass="success-button"
                         onAction="#handleSave"/>
                 <Button fx:id="deleteButton"
                         text="Delete Selected"
+                        styleClass="danger-button"
                         onAction="#handleDelete"/>
                 <Button text="Clear Form"
+                        styleClass="secondary-button"
                         onAction="#handleClear"/>
             </HBox>
         </VBox>

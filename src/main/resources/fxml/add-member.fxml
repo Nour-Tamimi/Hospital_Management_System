@@ -5,12 +5,13 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="org.example.hospital_management_system.controller.AddMemberController"
+      styleClass="form-root"
       spacing="12"
       maxWidth="450"
       style="-fx-padding: 25;">
 
     <Label text="Add New Member"
-           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+           styleClass="form-title"/>
 
     <Label text="Full Name"/>
     <TextField fx:id="fullNameField"
@@ -37,9 +38,11 @@
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
         <Button text="Cancel"
+                styleClass="secondary-button"
                 onAction="#handleCancel"/>
 
         <Button text="Create Account"
+                styleClass="success-button"
                 onAction="#handleCreate"/>
     </HBox>
 

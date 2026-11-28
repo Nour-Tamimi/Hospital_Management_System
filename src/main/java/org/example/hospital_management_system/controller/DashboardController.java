@@ -104,9 +104,9 @@ public class DashboardController {
 
     @FXML
     private void showDashboard() {
-        contentArea.getChildren().setAll(
-                new Label("Welcome to the Hospital Management System")
-        );
+        Label welcome = new Label("Welcome to ITTT Hospital Management System");
+        welcome.getStyleClass().add("welcome-title");
+        contentArea.getChildren().setAll(welcome);
     }
 
     @FXML
