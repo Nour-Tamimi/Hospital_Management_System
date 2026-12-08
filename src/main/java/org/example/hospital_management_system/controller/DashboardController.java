@@ -1,25 +1,30 @@
+
 package org.example.hospital_management_system.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
-import javafx.scene.Scene;
-import javafx.stage.Stage;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+
 import org.example.hospital_management_system.model.Role;
 import org.example.hospital_management_system.util.Session;
 
 import java.io.IOException;
 
 public class DashboardController {
+
     @FXML
     private Label welcomeLabel;
 
     @FXML
     private StackPane contentArea;
+
+    @FXML
+    private StackPane dashboardHome;
 
     @FXML
     private Button patientsButton;
@@ -40,18 +45,17 @@ public class DashboardController {
     private Button usersButton;
 
     @FXML
-    private StackPane dashboardHome;
-
-    @FXML
     private void initialize() {
+
         Role role = Session.getCurrentRole();
+
         welcomeLabel.setText("Welcome, " + role);
+
         boolean isAdmin = role == Role.ADMINISTRATOR;
+        boolean isDoctor = role == Role.DOCTOR;
 
         usersButton.setVisible(isAdmin);
         usersButton.setManaged(isAdmin);
-        boolean isReceptionist = role == Role.RECEPTIONIST;
-        boolean isDoctor = role == Role.DOCTOR;
 
         doctorsButton.setVisible(!isDoctor);
         doctorsButton.setManaged(!isDoctor);
@@ -62,13 +66,9 @@ public class DashboardController {
         medicalRecordsButton.setVisible(isAdmin || isDoctor);
         medicalRecordsButton.setManaged(isAdmin || isDoctor);
     }
-    @FXML
-    private void showPatients() {
-        loadPage("/fxml/patients.fxml");
-    }
-
 
     private void loadPage(String path) {
+
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource(path)
@@ -76,8 +76,8 @@ public class DashboardController {
 
             Parent page = loader.load();
 
-            // Connect Patients navigation to the Dashboard
             if (path.equals("/fxml/patients.fxml")) {
+
                 PatientController patientController =
                         loader.getController();
 
@@ -88,35 +88,45 @@ public class DashboardController {
 
             contentArea.getChildren().setAll(page);
 
-        } catch (Exception e) {
+        } catch (IOException | RuntimeException e) {
+
             e.printStackTrace();
 
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Navigation Error");
-            alert.setContentText(
-                    "Could not open the selected page."
+            showError(
+                    "Navigation Error",
+                    "Could not open the selected page.\n"
+                            + e.getMessage()
             );
-            alert.showAndWait();
         }
     }
 
     @FXML
-    private void showAppointments() {
-        loadPage("/fxml/appointments.fxml");
-    }
-
-    @FXML
     private void showDashboard() {
+
         contentArea.getChildren().setAll(dashboardHome);
     }
 
     @FXML
+    private void showPatients() {
+
+        loadPage("/fxml/patients.fxml");
+    }
+
+    @FXML
+    private void showAppointments() {
+
+        loadPage("/fxml/appointments.fxml");
+    }
+
+    @FXML
     private void showDoctors() {
+
         loadPage("/fxml/doctors.fxml");
     }
 
     @FXML
     private void showDepartments() {
+
         loadPage("/fxml/departments.fxml");
     }
 
@@ -125,7 +135,8 @@ public class DashboardController {
 
         Role role = Session.getCurrentRole();
 
-        if (role != Role.ADMINISTRATOR && role != Role.DOCTOR) {
+        if (role != Role.ADMINISTRATOR
+                && role != Role.DOCTOR) {
             return;
         }
 
@@ -134,34 +145,58 @@ public class DashboardController {
 
     @FXML
     private void showUsers() {
-        if (Session.getCurrentRole() != Role.ADMINISTRATOR) {
+
+        if (Session.getCurrentRole()
+                != Role.ADMINISTRATOR) {
             return;
         }
 
         loadPage("/fxml/users.fxml");
     }
+
     @FXML
     private void handleLogout() {
+
         try {
             Parent root = FXMLLoader.load(
                     getClass().getResource("/fxml/login.fxml")
             );
 
-            Stage stage = (Stage) contentArea.getScene().getWindow();
+            Stage stage = (Stage)
+                    contentArea.getScene().getWindow();
 
             Session.clear();
+
             stage.getScene().setRoot(root);
 
         } catch (IOException e) {
+
             e.printStackTrace();
+
+            showError(
+                    "Logout Error",
+                    "Could not open the login page."
+            );
         }
     }
 
     public void openAppointments() {
+
         if (!Session.isLoggedIn()) {
             return;
         }
 
         showAppointments();
+    }
+
+    private void showError(String title, String message) {
+
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+
+        alert.setTitle("Error");
+        alert.setHeaderText(title);
+        alert.setContentText(message);
+
+        alert.showAndWait();
     }
 }

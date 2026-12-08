@@ -6,118 +6,167 @@
 <BorderPane styleClass="page-root"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.hospital_management_system.controller.MedicalRecordController"
-            prefWidth="1150" prefHeight="800">
+            prefWidth="1150"
+            prefHeight="800">
 
+    <!-- Page Header -->
     <top>
         <VBox spacing="12" styleClass="page-header">
+
             <Label text="Medical Records"
                    styleClass="page-title"/>
 
             <HBox spacing="10">
                 <TextField fx:id="searchField"
-                           promptText="Search by record ID, patient ID, name, or diagnosis"
+                           promptText="Search medical records"
                            HBox.hgrow="ALWAYS"/>
-                <Button text="Search" onAction="#handleSearch"/>
-                <Button text="Show All" styleClass="secondary-button" onAction="#loadRecords"/>
+
+                <Button text="Search"
+                        onAction="#handleSearch"/>
+
+                <Button text="Show All"
+                        styleClass="secondary-button"
+                        onAction="#loadRecords"/>
             </HBox>
 
             <HBox spacing="10">
                 <TextField fx:id="patientHistoryIdField"
                            promptText="Patient ID"/>
+
                 <Button text="View Patient History"
                         styleClass="secondary-button"
                         onAction="#handlePatientHistory"/>
             </HBox>
+
         </VBox>
     </top>
 
+    <!-- Medical Records Table -->
     <center>
-        <TableView fx:id="recordTable">
+        <TableView fx:id="recordTable"
+                   minHeight="180"
+                   prefHeight="350">
             <columns>
                 <TableColumn fx:id="recordIdColumn"
-                             text="Record ID" prefWidth="85"/>
+                             text="Record ID"
+                             prefWidth="85"/>
+
                 <TableColumn fx:id="patientIdColumn"
-                             text="Patient ID" prefWidth="85"/>
+                             text="Patient ID"
+                             prefWidth="85"/>
+
                 <TableColumn fx:id="patientNameColumn"
-                             text="Patient" prefWidth="170"/>
+                             text="Patient"
+                             prefWidth="170"/>
+
                 <TableColumn fx:id="doctorNameColumn"
-                             text="Doctor" prefWidth="170"/>
+                             text="Doctor"
+                             prefWidth="170"/>
+
                 <TableColumn fx:id="appointmentIdColumn"
-                             text="Appointment ID" prefWidth="120"/>
+                             text="Appointment ID"
+                             prefWidth="120"/>
+
                 <TableColumn fx:id="recordDateColumn"
-                             text="Record Date" prefWidth="120"/>
+                             text="Record Date"
+                             prefWidth="120"/>
             </columns>
+
         </TableView>
     </center>
 
+    <!-- Medical Record Form -->
     <bottom>
-        <VBox spacing="10" styleClass="form-panel">
-            <Label text="Medical Record Information"
-                   styleClass="section-title"/>
+        <ScrollPane fitToWidth="true"
+                    prefHeight="260"
+                    minHeight="200"
+                    maxHeight="260"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED">
 
-            <GridPane hgap="10" vgap="10">
-                <Label text="Appointment ID *"
-                       GridPane.rowIndex="0"
-                       GridPane.columnIndex="0"/>
-                <TextField fx:id="appointmentIdField"
-                           promptText="Enter appointment ID"
-                           GridPane.rowIndex="0"
-                           GridPane.columnIndex="1"/>
+            <content>
+                <VBox spacing="10"
+                      styleClass="form-panel">
 
-                <Label text="Record Date *"
-                       GridPane.rowIndex="1"
-                       GridPane.columnIndex="0"/>
-                <DatePicker fx:id="recordDatePicker"
-                            GridPane.rowIndex="1"
-                            GridPane.columnIndex="1"/>
+                    <Label text="Medical Record Information"
+                           styleClass="section-title"/>
 
-                <Label text="Symptoms"
-                       GridPane.rowIndex="2"
-                       GridPane.columnIndex="0"/>
-                <TextArea fx:id="symptomsArea"
-                          prefRowCount="2"
-                          wrapText="true"
-                          GridPane.rowIndex="2"
-                          GridPane.columnIndex="1"/>
+                    <GridPane hgap="10" vgap="10">
 
-                <Label text="Diagnosis"
-                       GridPane.rowIndex="3"
-                       GridPane.columnIndex="0"/>
-                <TextArea fx:id="diagnosisArea"
-                          prefRowCount="2"
-                          wrapText="true"
-                          GridPane.rowIndex="3"
-                          GridPane.columnIndex="1"/>
+                        <Label text="Appointment ID *"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="0"/>
 
-                <Label text="Treatment"
-                       GridPane.rowIndex="4"
-                       GridPane.columnIndex="0"/>
-                <TextArea fx:id="treatmentArea"
-                          prefRowCount="2"
-                          wrapText="true"
-                          GridPane.rowIndex="4"
-                          GridPane.columnIndex="1"/>
+                        <TextField fx:id="appointmentIdField"
+                                   promptText="Enter appointment ID"
+                                   GridPane.rowIndex="0"
+                                   GridPane.columnIndex="1"/>
 
-                <Label text="Notes"
-                       GridPane.rowIndex="5"
-                       GridPane.columnIndex="0"/>
-                <TextArea fx:id="notesArea"
-                          prefRowCount="2"
-                          wrapText="true"
-                          GridPane.rowIndex="5"
-                          GridPane.columnIndex="1"/>
-            </GridPane>
+                        <Label text="Record Date *"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="0"/>
 
-            <HBox spacing="10">
-                <Button fx:id="saveButton"
-                        text="Create / Save Changes"
-                        styleClass="success-button"
-                        onAction="#handleSave"/>
-                <Button text="Clear Form"
-                        styleClass="secondary-button"
-                        onAction="#handleClear"/>
-            </HBox>
-        </VBox>
+                        <DatePicker fx:id="recordDatePicker"
+                                    GridPane.rowIndex="1"
+                                    GridPane.columnIndex="1"/>
+
+                        <Label text="Symptoms"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="0"/>
+
+                        <TextArea fx:id="symptomsArea"
+                                  prefRowCount="2"
+                                  wrapText="true"
+                                  GridPane.rowIndex="2"
+                                  GridPane.columnIndex="1"/>
+
+                        <Label text="Diagnosis"
+                               GridPane.rowIndex="3"
+                               GridPane.columnIndex="0"/>
+
+                        <TextArea fx:id="diagnosisArea"
+                                  prefRowCount="2"
+                                  wrapText="true"
+                                  GridPane.rowIndex="3"
+                                  GridPane.columnIndex="1"/>
+
+                        <Label text="Treatment"
+                               GridPane.rowIndex="4"
+                               GridPane.columnIndex="0"/>
+
+                        <TextArea fx:id="treatmentArea"
+                                  prefRowCount="2"
+                                  wrapText="true"
+                                  GridPane.rowIndex="4"
+                                  GridPane.columnIndex="1"/>
+
+                        <Label text="Notes"
+                               GridPane.rowIndex="5"
+                               GridPane.columnIndex="0"/>
+
+                        <TextArea fx:id="notesArea"
+                                  prefRowCount="2"
+                                  wrapText="true"
+                                  GridPane.rowIndex="5"
+                                  GridPane.columnIndex="1"/>
+
+                    </GridPane>
+
+                    <HBox spacing="10">
+                        <Button fx:id="saveButton"
+                                text="Create / Save Changes"
+                                styleClass="success-button"
+                                onAction="#handleSave"/>
+
+                        <Button text="Clear Form"
+                                styleClass="secondary-button"
+                                onAction="#handleClear"/>
+                    </HBox>
+
+                </VBox>
+            </content>
+
+        </ScrollPane>
     </bottom>
 
 </BorderPane>

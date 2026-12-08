@@ -77,18 +77,40 @@ public class MedicalRecordController {
         }
     }
 
+
     @FXML
     private void loadRecords() {
-
         try {
-            recordTable.setItems(
-                    FXCollections.observableArrayList(
-                            medicalRecordService.getAllRecords()));
+            var records = medicalRecordService.getAllRecords();
 
-        } catch (SQLException | SecurityException e) {
-            showError("Could not load medical records", e.getMessage());
+            System.out.println("Current role: "
+                    + Session.getCurrentRole());
+
+            System.out.println("Medical records loaded: "
+                    + records.size());
+
+            for (MedicalRecord record : records) {
+                System.out.println(
+                        "Record ID: " + record.getRecordId()
+                                + ", Patient: " + record.getPatientName()
+                                + ", Doctor: " + record.getDoctorName()
+                );
+            }
+
+            recordTable.setItems(
+                    FXCollections.observableArrayList(records));
+
+            recordTable.refresh();
+
+        } catch (SQLException | SecurityException
+                 | IllegalStateException e) {
+
+            e.printStackTrace();
+            showError("Could not load medical records",
+                    e.getMessage());
         }
     }
+
 
     @FXML
     private void handleSearch() {
