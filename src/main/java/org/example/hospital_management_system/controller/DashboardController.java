@@ -40,6 +40,9 @@ public class DashboardController {
     private Button usersButton;
 
     @FXML
+    private StackPane dashboardHome;
+
+    @FXML
     private void initialize() {
         Role role = Session.getCurrentRole();
         welcomeLabel.setText("Welcome, " + role);
@@ -104,9 +107,7 @@ public class DashboardController {
 
     @FXML
     private void showDashboard() {
-        Label welcome = new Label("Welcome to ITTT Hospital Management System");
-        welcome.getStyleClass().add("welcome-title");
-        contentArea.getChildren().setAll(welcome);
+        contentArea.getChildren().setAll(dashboardHome);
     }
 
     @FXML

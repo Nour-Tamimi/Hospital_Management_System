@@ -3,19 +3,23 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 
-<BorderPane styleClass="dashboard-root" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane styleClass="dashboard-root"
+            xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.hospital_management_system.controller.DashboardController"
             prefWidth="1000"
             prefHeight="700">
 
     <top>
-        <HBox styleClass="header-bar" spacing="14" alignment="CENTER_LEFT">
+        <HBox styleClass="header-bar"
+              spacing="14"
+              alignment="CENTER_LEFT">
 
             <Label text="+" styleClass="brand-logo"/>
 
             <VBox spacing="0" alignment="CENTER_LEFT">
                 <Label text="ITTT" styleClass="brand-title"/>
-                <Label text="Hospital Management System" styleClass="brand-subtitle"/>
+                <Label text="Hospital Management System"
+                       styleClass="brand-subtitle"/>
             </VBox>
 
             <Region HBox.hgrow="ALWAYS"/>
@@ -27,10 +31,12 @@
     </top>
 
     <left>
-        <VBox styleClass="sidebar" spacing="8"
+        <VBox styleClass="sidebar"
+              spacing="8"
               prefWidth="220">
 
-            <Label text="MENU" styleClass="sidebar-caption"/>
+            <Label text="MENU"
+                   styleClass="sidebar-caption"/>
 
             <Button fx:id="dashboardButton"
                     text="Dashboard"
@@ -41,6 +47,7 @@
                     text="Patients"
                     onAction="#showPatients"
                     maxWidth="Infinity"/>
+
             <Button fx:id="appointmentsButton"
                     text="Appointments"
                     onAction="#showAppointments"
@@ -50,6 +57,7 @@
                     text="Doctors"
                     onAction="#showDoctors"
                     maxWidth="Infinity"/>
+
             <Button fx:id="departmentsButton"
                     text="Departments"
                     onAction="#showDepartments"
@@ -59,6 +67,7 @@
                     text="Medical Records"
                     onAction="#showMedicalRecords"
                     maxWidth="Infinity"/>
+
             <Button fx:id="usersButton"
                     text="Manage Users"
                     onAction="#showUsers"
@@ -76,9 +85,30 @@
     </left>
 
     <center>
-        <StackPane fx:id="contentArea">
+        <StackPane fx:id="contentArea"
+                   styleClass="content-area">
 
-            <Label text="Welcome to ITTT" styleClass="welcome-title"/>
+            <StackPane fx:id="dashboardHome"
+                       styleClass="dashboard-hero">
+
+                <VBox alignment="CENTER"
+                      spacing="14"
+                      maxWidth="470"
+                      styleClass="hero-text-box">
+
+                    <Label text="WELCOME TO ITTT"
+                           styleClass="hero-title"/>
+
+                    <Label text="Hospital Management System"
+                           styleClass="hero-subtitle"/>
+
+                    <Label text="Caring for People, Managing with Excellence"
+                           wrapText="true"
+                           styleClass="hero-description"/>
+
+                </VBox>
+
+            </StackPane>
 
         </StackPane>
     </center>
